@@ -1,83 +1,250 @@
-<!DOCTYPE html>
+<!doctype html>
+
 <html lang="uz">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>BurgerMax Fast Food</title>
-  <link rel="stylesheet" href="style.css">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Shirinliklar Doʻkoni — Demo Sayt</title>
+  <style>
+    :root{--accent:#d6336c;--muted:#6b6b6b;--card:#fff;--bg:#f7f7f9}
+    *{box-sizing:border-box}
+    body{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial; margin:0; background:var(--bg); color:#222}
+    header{background:linear-gradient(90deg,#fff 0%, #fff 60%, rgba(214,51,108,0.06)100%); padding:20px 16px; display:flex; align-items:center; justify-content:space-between; gap:12px}
+    .logo{display:flex; align-items:center; gap:12px}
+    .logo .mark{width:48px; height:48px; border-radius:10px; background:var(--accent); display:flex; align-items:center; justify-content:center; color:#fff; font-weight:700}
+    .nav{display:flex; gap:12px; align-items:center}
+    .btn{background:var(--accent); color:#fff; padding:8px 12px; border-radius:8px; border:0; cursor:pointer}
+    .container{max-width:1100px; margin:28px auto; padding:0 16px}
+    .hero{display:flex; gap:24px; align-items:center; justify-content:space-between}
+    .hero-left{max-width:640px}
+    h1{font-size:28px; margin:0 0 10px}
+    p.lead{margin:0 0 16px; color:var(--muted)}
+    .search{display:flex; gap:8px}
+    .search input{flex:1; padding:10px; border-radius:8px; border:1px solid #e2e2e6}
+    .grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); gap:16px; margin-top:20px}
+    .card{background:var(--card); border-radius:12px; padding:12px; box-shadow:0 6px 18px rgba(18,18,18,0.06); display:flex; flex-direction:column}
+    .card img{width:100%; height:160px; object-fit:cover; border-radius:8px}
+    .card h3{margin:10px 0 6px; font-size:16px}
+    .price-row{display:flex; justify-content:space-between; align-items:center; margin-top:auto}
+    .muted{color:var(--muted); font-size:14px}
+    footer{padding:20px 16px; text-align:center; color:var(--muted); margin-top:28px}
+    /* Admin panel */
+    .admin-toggle{background:#fff; color:var(--accent); padding:8px 10px; border-radius:8px; border:1px dashed var(--accent)}
+    .admin-panel{position:fixed; right:18px; top:80px; width:360px; max-width:92%; background:#fff; border-radius:12px; box-shadow:0 12px 30px rgba(0,0,0,0.12); padding:12px; display:none; z-index:60}
+    .admin-panel.open{display:block}
+    .form-row{display:flex; gap:8px; margin-bottom:8px}
+    .form-row input, .form-row textarea{flex:1; padding:8px; border-radius:8px; border:1px solid #e6e6e9}
+    label.small{font-size:12px;color:var(--muted);display:block;margin-bottom:6px}
+    .product-list{max-height:260px; overflow:auto; margin-top:8px}
+    .product-item{display:flex; gap:8px; align-items:center; padding:6px; border-radius:8px}
+    .product-item img{width:56px;height:48px; object-fit:cover; border-radius:6px}
+    .product-item .meta{flex:1}
+    .icon-btn{background:#f4f4f6;border:0;padding:6px;border-radius:8px;cursor:pointer}
+    @media (max-width:800px){.hero{flex-direction:column; align-items:flex-start}.hero-left{max-width:100%}}
+  </style>
 </head>
 <body>
   <header>
     <div class="logo">
-      <img src="images/logo.png" alt="BurgerMax Logo">
-      <h1>BurgerMax</h1>
-    </div>
-    <nav>
-      <a href="#menu">Menyu</a>
-      <a href="#about">Biz haqimizda</a>
-      <a href="#contact">Bog‘lanish</a>
-    </nav>
-  </header>
-
-  <section class="hero">
-    <h2>Tez, Mazali, Yangi!</h2>
-    <p>Har bir luqma — muhabbat bilan tayyorlangan 🍔</p>
-    <button onclick="showAlert()">Buyurtma uchun bog‘laning</button>
-  </section>
-
-  <section id="menu" class="menu">
-    <h2>🍟 Bizning Menyu</h2>
-    <div class="menu-grid">
-      <div class="item">
-        <img src="images/burger.jpg" alt="Burger">
-        <h3>Classic Burger</h3>
-        <p>12 000 so‘m</p>
-      </div>
-      <div class="item">
-        <img src="images/chicken.jpg" alt="Chicken Burger">
-        <h3>Chicken Burger</h3>
-        <p>13 000 so‘m</p>
-      </div>
-      <div class="item">
-        <img src="images/fries.jpg" alt="Fries">
-        <h3>Fries</h3>
-        <p>7 000 so‘m</p>
-      </div>
-      <div class="item">
-        <img src="images/cola.jpg" alt="Cola">
-        <h3>Cola</h3>
-        <p>5 000 so‘m</p>
-      </div>
-      <div class="item">
-        <img src="images/double.jpg" alt="Double Burger">
-        <h3>Double Burger</h3>
-        <p>16 000 so‘m</p>
-      </div>
-      <div class="item">
-        <img src="images/onion.jpg" alt="Onion Rings">
-        <h3>Onion Rings</h3>
-        <p>9 000 so‘m</p>
+      <div class="mark">SD</div>
+      <div>
+        <div style="font-weight:700">Shirinliklar Doʻkoni</div>
+        <div style="font-size:12px;color:var(--muted)">Tayyorlangan shirinliklar, tortlar va pechene</div>
       </div>
     </div>
-  </section>
+    <div class="nav">
+      <button class="admin-toggle" id="openAdmin">Admin panel</button>
+      <button class="btn" id="orderBtn">Buyurtma berish</button>
+    </div>
+  </header>  <main class="container">
+    <section class="hero">
+      <div class="hero-left">
+        <h1>Mahalliy, yangi va mazali shirinliklar</h1>
+        <p class="lead">Tortlar, pechene, konfetlar va maxsus buyurtmalar — hammasi sifat bilan. Narx va rasmlarni sahifa ichidan oson boshqaring.</p>
+        <div class="search">
+          <input id="searchInput" placeholder="Qidiruv: nom yoki kategoriya..." />
+          <button class="btn" id="clearSearch">Tozalash</button>
+        </div>
+      </div>
+      <div>
+        <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='280' height='160'><rect width='100%' height='100%' fill='%23fdeff4'/><text x='50%' y='50%' dominant-baseline='middle' text-anchor='middle' fill='%23d6336c' font-size='20' font-family='Arial'>Shirinliklar</text></svg>" alt="hero" style="border-radius:12px; width:280px; height:160px; object-fit:cover"/>
+      </div>
+    </section><section>
+  <h2 style="margin-top:20px">Mahsulotlar</h2>
+  <div class="grid" id="productsGrid">
+    <!-- Products populated by JS -->
+  </div>
+</section>
 
-  <section id="about" class="about">
-    <h2>👨‍🍳 Biz haqimizda</h2>
-    <p>Bizning fast food do‘konimiz yangi ochilgan bo‘lib, sifatli ingredientlar, toza muhit va do‘stona xizmat bilan faxrlanamiz. Har bir burger siz uchun mehr bilan tayyorlanadi!</p>
-    <img src="images/chef.jpg" alt="Chef">
-  </section>
+  </main>  <div class="admin-panel" id="adminPanel">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px">
+      <strong>Admin panel — Mahsulotlarni boshqarish</strong>
+      <div style="display:flex;gap:6px">
+        <button class="icon-btn" id="saveBtn" title="Saqlash localStorage">Saqlash</button>
+        <button class="icon-btn" id="closeAdmin">✕</button>
+      </div>
+    </div><div>
+  <label class="small">Yangi mahsulot qoʻshish</label>
+  <div class="form-row">
+    <input id="prodName" placeholder="Nomi" />
+    <input id="prodPrice" placeholder="Narx (so'm)" />
+  </div>
+  <div class="form-row">
+    <input id="prodCategory" placeholder="Kategoriya (tort, pechene...)" />
+    <input id="prodImage" type="file" accept="image/*" />
+  </div>
+  <div style="display:flex;gap:8px;margin-bottom:8px">
+    <button id="addProduct" class="btn">Qoʻshish</button>
+    <button id="resetProducts" class="icon-btn">Barchasini oʻchirish</button>
+  </div>
+</div>
 
-  <section id="contact" class="contact">
-    <h2>📞 Bog‘lanish</h2>
-    <p><strong>Manzil:</strong> Farg‘ona shahar, Mustaqillik ko‘chasi 45</p>
-    <p><strong>Telefon:</strong> +998 90 123 45 67</p>
-    <p><strong>Ish vaqti:</strong> 10:00 – 23:00</p>
-  </section>
+<label class="small">Mahsulotlar roʻyxati</label>
+<div class="product-list" id="productList"></div>
 
-  <footer>
-    <p>© 2025 BurgerMax Fast Food | Barcha huquqlar himoyalangan.</p>
-  </footer>
+<div style="margin-top:8px; font-size:12px; color:var(--muted)">
+  Saqlangan oʻzgarishlar brauzer localStorage-da qoladi. Agar siz serverga yuklamoqchi boʻlsangiz, men backend kodi (Node/Express yoki Firebase) ham yozib bera olaman.
+</div>
 
-  <script src="script.js"></script>
-</body>
+  </div>  <footer>
+    &copy; <span id="year"></span> Shirinliklar Doʻkoni — Demo sayti. LocalStorage orqali mahsulotlar boshqariladi.
+  </footer>  <script>
+    // --- Data model ---
+    const STORAGE_KEY = 'shirinliklar_products_v1';
+
+    // default sample products
+    const defaultProducts = [
+      {id: genId(), name: 'Oʻzbekcha tort', price: 120000, category: 'Tort', img: null},
+      {id: genId(), name: 'Shokoladli pechene', price: 8000, category: 'Pechene', img: null},
+      {id: genId(), name: 'Makaron assorti', price: 15000, category: 'Konfet', img: null}
+    ];
+
+    function genId(){ return 'p_' + Math.random().toString(36).slice(2,9)}
+
+    // load/save
+    function loadProducts(){
+      const raw = localStorage.getItem(STORAGE_KEY);
+      try{
+        if(!raw) return defaultProducts.slice();
+        const parsed = JSON.parse(raw);
+        if(Array.isArray(parsed)) return parsed;
+        return defaultProducts.slice();
+      }catch(e){ return defaultProducts.slice(); }
+    }
+    function saveProducts(list){ localStorage.setItem(STORAGE_KEY, JSON.stringify(list)) }
+
+    // state
+    let products = loadProducts();
+
+    // --- DOM refs ---
+    const productsGrid = document.getElementById('productsGrid');
+    const productList = document.getElementById('productList');
+    const openAdmin = document.getElementById('openAdmin');
+    const adminPanel = document.getElementById('adminPanel');
+    const closeAdmin = document.getElementById('closeAdmin');
+    const addProductBtn = document.getElementById('addProduct');
+    const prodName = document.getElementById('prodName');
+    const prodPrice = document.getElementById('prodPrice');
+    const prodCategory = document.getElementById('prodCategory');
+    const prodImage = document.getElementById('prodImage');
+    const saveBtn = document.getElementById('saveBtn');
+    const resetProducts = document.getElementById('resetProducts');
+    const searchInput = document.getElementById('searchInput');
+    const clearSearch = document.getElementById('clearSearch');
+    const yearSpan = document.getElementById('year');
+
+    yearSpan.textContent = (new Date()).getFullYear();
+
+    // render functions
+    function renderGrid(filterText=''){
+      productsGrid.innerHTML = '';
+      const q = filterText.trim().toLowerCase();
+      const list = products.filter(p => !q || p.name.toLowerCase().includes(q) || (p.category||'').toLowerCase().includes(q));
+      if(list.length===0){ productsGrid.innerHTML = '<div style="padding:20px;color:var(--muted)">Hech qanday mahsulot topilmadi.</div>'; return }
+      for(const p of list){
+        const el = document.createElement('div'); el.className='card';
+        const img = document.createElement('img');
+        img.alt = p.name;
+        img.src = p.img || placeholderDataUri(p.name);
+        const h = document.createElement('h3'); h.textContent = p.name;
+        const cat = document.createElement('div'); cat.className='muted'; cat.textContent = p.category || '';
+        const priceRow = document.createElement('div'); priceRow.className='price-row';
+        const price = document.createElement('div'); price.textContent = formatPrice(p.price);
+        const buy = document.createElement('button'); buy.className='btn'; buy.textContent = 'Buyurtma'; buy.onclick = ()=> alert('Siz '+p.name+' ni buyurtma qilishni xohlaysiz. Telefon: +998 99 123 45 67');
+        priceRow.appendChild(price); priceRow.appendChild(buy);
+        el.appendChild(img); el.appendChild(h); el.appendChild(cat); el.appendChild(priceRow);
+        productsGrid.appendChild(el);
+      }
+    }
+
+    function renderAdminList(){
+      productList.innerHTML = '';
+      for(const p of products){
+        const row = document.createElement('div'); row.className='product-item';
+        const img = document.createElement('img'); img.src = p.img || placeholderDataUri(p.name);
+        const meta = document.createElement('div'); meta.className='meta';
+        const title = document.createElement('div'); title.textContent = p.name;
+        const small = document.createElement('div'); small.className='muted'; small.textContent = formatPrice(p.price) + ' · ' + (p.category || '-');
+        meta.appendChild(title); meta.appendChild(small);
+        const editBtn = document.createElement('button'); editBtn.className='icon-btn'; editBtn.textContent='✎'; editBtn.title='Tahrirlash'; editBtn.onclick = ()=> openEditModal(p.id);
+        const delBtn = document.createElement('button'); delBtn.className='icon-btn'; delBtn.textContent='🗑'; delBtn.title='Oʻchirish'; delBtn.onclick = ()=> { if(confirm('Oʻchirilsinmi?')){ products = products.filter(x=>x.id!==p.id); renderAll(); }};
+        row.appendChild(img); row.appendChild(meta); row.appendChild(editBtn); row.appendChild(delBtn);
+        productList.appendChild(row);
+      }
+    }
+
+    function renderAll(){ renderGrid(searchInput.value); renderAdminList(); }
+
+    // helpers
+    function formatPrice(n){ if(!n && n!==0) return ''; return new Intl.NumberFormat('ru-RU').format(Number(n)) + ' so\'m' }
+    function placeholderDataUri(text){ return 'data:image/svg+xml;utf8,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="600" height="400"><rect width="100%" height="100%" fill="#fff7fb"/><text x="50%" y="50%" font-family="Arial" font-size="28" text-anchor="middle" dominant-baseline="middle" fill="#d6336c">${escapeXml(text)}</text></svg>`)}
+    function escapeXml(s){ return String(s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":"&#39;"}[c] }) }
+
+    // admin actions
+    openAdmin.addEventListener('click', ()=>{ adminPanel.classList.toggle('open') });
+    closeAdmin.addEventListener('click', ()=> adminPanel.classList.remove('open'));
+    saveBtn.addEventListener('click', ()=>{ saveProducts(products); alert('Saqlangan. LocalStorage-ga yozildi.') });
+    resetProducts.addEventListener('click', ()=>{ if(confirm('Barcha mahsulotlarni o\'chirish?')){ products=[]; renderAll(); saveProducts(products); }});
+
+    addProductBtn.addEventListener('click', ()=>{
+      const name = prodName.value.trim();
+      const price = prodPrice.value.trim();
+      const category = prodCategory.value.trim();
+      if(!name){ alert('Mahsulot nomi kiriting'); return }
+      const id = genId();
+      if(prodImage.files && prodImage.files[0]){
+        const file = prodImage.files[0];
+        const reader = new FileReader();
+        reader.onload = (e)=>{ products.unshift({id, name, price: Number(price)||0, category, img: e.target.result}); renderAll(); clearForm(); };
+        reader.readAsDataURL(file);
+      }else{
+        products.unshift({id, name, price: Number(price)||0, category, img: null}); renderAll(); clearForm();
+      }
+    });
+
+    function clearForm(){ prodName.value=''; prodPrice.value=''; prodCategory.value=''; prodImage.value=''; }
+
+    function openEditModal(id){
+      const p = products.find(x=>x.id===id); if(!p) return;
+      const newName = prompt('Nomi:', p.name); if(newName===null) return;
+      const newPrice = prompt('Narx (so\'m):', p.price); if(newPrice===null) return;
+      const newCat = prompt('Kategoriya:', p.category || ''); if(newCat===null) return;
+      p.name = newName.trim() || p.name; p.price = Number(newPrice) || p.price; p.category = newCat.trim(); renderAll();
+    }
+
+    // search
+    searchInput.addEventListener('input', ()=> renderGrid(searchInput.value));
+    clearSearch.addEventListener('click', ()=>{ searchInput.value=''; renderAll(); });
+
+    // initial render
+    renderAll();
+
+    // expose a simple export/import for backup
+    window.exportProducts = ()=>{ const data = JSON.stringify(products, null, 2); const blob = new Blob([data], {type:'application/json'}); const url = URL.createObjectURL(blob); const a = document.createElement('a'); a.href=url; a.download = 'products.json'; document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url); }
+    window.importProducts = (file)=>{ if(!file) return alert('Fayl tanlanmadi'); const r=new FileReader(); r.onload=(e)=>{ try{ const parsed=JSON.parse(e.target.result); if(Array.isArray(parsed)){ products=parsed; renderAll(); saveProducts(products); alert('Import bajarildi.'); }else alert('Notoʻgʻri format'); }catch(err){ alert('Xato: ' + err.message) } }; r.readAsText(file);
+    }
+
+    // optional: keyboard shortcut "A" to open admin
+    document.addEventListener('keydown', (e)=>{ if(e.key.toLowerCase()==='a' && (e.ctrlKey || e.metaKey)){ adminPanel.classList.toggle('open') }});
+  </script></body>
 </html>
